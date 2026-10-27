@@ -40,7 +40,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! ros_pointcloud2 = { version = "1.0.0-rc.5", features = ["r2r", "rosrust", "nalgebra"] }
+//! ros_pointcloud2 = { version = "1.0.0-rc.6", features = ["r2r", "rosrust", "nalgebra"] }
 //!
 //! r2r = "*"
 //! # ... or maybe for ROS1:
@@ -209,7 +209,7 @@
 //! ```
 #![crate_type = "lib"]
 #![cfg_attr(docsrs, feature(doc_cfg))]
-#![doc(html_root_url = "https://docs.rs/ros_pointcloud2/1.0.0-rc1")]
+#![doc(html_root_url = "https://docs.rs/ros_pointcloud2/1.0.0-rc.6")]
 #![warn(clippy::print_stderr)]
 #![warn(clippy::print_stdout)]
 #![warn(clippy::unwrap_used)]
@@ -242,6 +242,12 @@ use core::str::FromStr;
 extern crate alloc;
 use alloc::string::String;
 use alloc::vec::Vec;
+
+/// Items the `PointConvertible` derive refers to, so its expansion compiles in `no_std` crates.
+#[doc(hidden)]
+pub mod __private {
+    pub use alloc::vec::Vec;
+}
 
 /// All errors that can occur while converting to or from the message type.
 #[derive(Debug)]

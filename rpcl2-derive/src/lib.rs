@@ -155,13 +155,13 @@ pub fn ros_point_derive(input: TokenStream) -> TokenStream {
         unsafe impl #impl_generics ::ros_pointcloud2::PointConvertible<#field_len_token> for #name #ty_generics #where_clause {
             fn layout() -> ::ros_pointcloud2::LayoutDescription {
                 let mut last_field_end = 0;
-                let mut fields = Vec::new();
+                let mut fields = ::ros_pointcloud2::__private::Vec::new();
 
                 #layout
 
                 let mut remap_idx = 0;
-                let remap_arr = vec![#(#remap_arr),*];
-                let field_info: Vec<::ros_pointcloud2::LayoutField> = fields.into_iter().map(|field| {
+                let remap_arr = [#(#remap_arr),*];
+                let field_info: ::ros_pointcloud2::__private::Vec<::ros_pointcloud2::LayoutField> = fields.into_iter().map(|field| {
                     match field {
                         (0, ty, size) => {
                             remap_idx += 1;
@@ -243,7 +243,7 @@ fn layout_of_type(struct_name: &Ident, data: &Data) -> proc_macro2::TokenStream 
                 quote! {
                     #(#values)*
 
-                    let struct_size = ::std::mem::size_of::<#struct_name>();
+                    let struct_size = ::core::mem::size_of::<#struct_name>();
                     if struct_size > last_field_end {
                         fields.push((1, "", struct_size - last_field_end));
                     }

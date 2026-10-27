@@ -23,6 +23,7 @@ v1.0.0
 - Many internal optimizations for runtime speed and code maintainability; the main benefit is the removed need for allocations in the hot path of conversions.
 - Bump MSRV to 1.85.
 - Adds various tests for edge cases.
+- The ``PointConvertible`` derive expands to code that compiles in ``no_std`` crates.
 
 v0.6.0
 ----------------
