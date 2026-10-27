@@ -3,7 +3,6 @@ name = "ros_pointcloud2"
 version = "1.0.0-rc.6"
 edition = "2024"
 description = "Customizable conversions for working with sensor_msgs/PointCloud2."
-authors.workspace = true
 homepage.workspace = true
 license.workspace = true
 repository.workspace = true

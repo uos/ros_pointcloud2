@@ -3,7 +3,6 @@ name = "rpcl2-derive"
 description = "Derive macros for the ros_pointcloud2 crate."
 version = "1.0.0-rc.5"
 edition = "2021"
-authors.workspace = true
 homepage.workspace = true
 license.workspace = true
 repository.workspace = true
